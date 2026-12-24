@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#103b3d" />
+  <meta name="description" content="SheerID 链接助手 v3.0.0：纯本地扫描提取 SheerID 验证链接，支持桌面端扩展与手机端底部抽屉 / 用户脚本。" />
+  <title>SheerID 链接助手 v3.0.0 — 下载与安装</title>
+  <link rel="icon" type="image/png" href="./icon-128.png" />
+  <style>
+    /*
+     * 布局线框（单列阅读流，细线分隔，桌面/手机自适应）:
+     * ┌────────────────────────────────────────────┐
+     * │ [图标] SheerID 链接助手          v3.0.0     │
+     * │ 本地扫描当前页 SheerID 验证链接，零网络上传  │
+     * ├────────────────────────────────────────────┤
+     * │ [安装手机用户脚本 (.user.js)]               │
+     * │ [下载浏览器扩展包 (.zip)]                   │
+     * │ [复制脚本直链]                              │
+     * ├────────────────────────────────────────────┤
+     * │ iOS / Android / 桌面端安装步骤              │
+     * ├────────────────────────────────────────────┤
+     * │ v3.0.0 主要更新                             │
+     * ├────────────────────────────────────────────┤
+     * │ 文件校验 (SHA-256)                          │
+     * ├────────────────────────────────────────────┤
+     * │ 隐私与安全说明                              │
+     * └────────────────────────────────────────────┘
+     */
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f9f9;
+      --surface: #ffffff;
+      --surface-subtle: #eff4f4;
+      --border: #d0dcdd;
+      --border-soft: #e2eaeb;
+      --text: #162430;
+      --text-muted: #4f646b;
+      --brand: #103b3d;
+      --accent: #165c54;
+      --accent-hover: #0f4842;
+      --accent-soft: #e2efec;
+      --accent-ink: #134a44;
+      --ok-bg: #176953;
+      --warn-bg: #fdf6e9;
+      --warn-border: #e6cf9e;
+      --warn-ink: #6a4c14;
+      --focus: #288e83;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1618;
+        --surface: #151f22;
+        --surface-subtle: #1b282c;
+        --border: #2a3e42;
+        --border-soft: #213236;
+        --text: #e6f0f0;
+        --text-muted: #9ab0b4;
+        --brand: #0c2c2e;
+        --accent: #227c71;
+        --accent-hover: #2a9285;
+        --accent-soft: #1c3634;
+        --accent-ink: #a8dbd3;
+        --ok-bg: #1d7a61;
+        --warn-bg: #262014;
+        --warn-border: #55421e;
+        --warn-ink: #efd190;
+        --focus: #3ab3a4;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 0 env(safe-area-inset-bottom, 0px);
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      min-height: 100vh;
+      border-left: 1px solid var(--border-soft);
+      border-right: 1px solid var(--border-soft);
+    }
+
+    header {
+      padding: 28px 24px 22px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      flex: none;
+    }
+
+    .title-group {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .title-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .version {
+      font: 600 12px/1 ui-monospace, Consolas, monospace;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 4px 7px;
+      border-radius: 4px;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    section {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    section:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font: 600 14px/1.2 inherit;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--accent-ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover { background: var(--surface-subtle); }
+
+    .btn-ghost {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover { background: var(--accent-soft); }
+
+    .btn.is-copied {
+      background: var(--ok-bg);
+      color: #ffffff;
+      border-color: var(--ok-bg);
+    }
+
+    .copy-feedback {
+      margin: 10px 0 0;
+      min-height: 18px;
+      font-size: 13px;
+      color: var(--accent-ink);
+    }
+
+    .raw-url-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .raw-url-box label {
+      flex: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .raw-url-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: 12.5px/1.3 ui-monospace, Consolas, monospace;
+      padding: 2px 0;
+    }
+
+    .platform-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .platform-item {
+      padding: 12px 0;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .platform-item:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .platform-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .platform-title {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .platform-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    code {
+      font: 0.9em/1.4 ui-monospace, Consolas, monospace;
+      background: var(--surface-subtle);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--text);
+    }
+
+    .feature-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .feature-list li {
+      margin-bottom: 6px;
+    }
+
+    .feature-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .hash {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.5px;
+      word-break: break-all;
+      color: var(--text-muted);
+    }
+
+    .notice {
+      padding: 12px 14px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 6px;
+      color: var(--warn-ink);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    footer {
+      padding: 16px 24px 24px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--surface-subtle);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    footer a {
+      color: var(--accent-ink);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        border-left: 0;
+        border-right: 0;
+      }
+      header,
+      section {
+        padding: 18px 16px;
+      }
+      .actions {
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+      }
+      .raw-url-box {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+      }
+      .raw-url-input {
+        font-size: 13px;
+      }
+      footer {
+        padding: 14px 16px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="hero-top">
+        <img class="app-icon" src="./icon-128.png" alt="SheerID 链接助手图标" width="48" height="48" />
+        <div class="title-group">
+          <div class="title-line">
+            <h1>SheerID 链接助手</h1>
+            <span class="version">v3.0.0</span>
+          </div>
+          <p class="subtitle">纯本地扫描当前网页中的 SheerID 验证链接，支持桌面端扩展与手机端底部抽屉 / 用户脚本。</p>
+        </div>
+      </div>
+    </header>
+
+    <section aria-labelledby="download-heading">
+      <h2 id="download-heading">立即获取</h2>
+      <div class="actions">
+        <a class="btn btn-primary" href="./sheerid-link-finder-cn.user.js" id="install-script">安装手机用户脚本 (.user.js)</a>
+        <a class="btn btn-secondary" href="./sheerid-link-finder-cn-v3.zip" download="sheerid-link-finder-cn-v3.zip">下载浏览器扩展包 (.zip)</a>
+        <button class="btn btn-ghost" type="button" id="copy-script-url">复制脚本直链</button>
+      </div>
+      <div class="raw-url-box">
+        <label for="script-url-input">脚本直链</label>
+        <input class="raw-url-input" id="script-url-input" type="text" readonly value="./sheerid-link-finder-cn.user.js" aria-label="用户脚本完整地址" />
+      </div>
+      <p class="copy-feedback" id="copy-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="install-heading">
+      <h2 id="install-heading">安装步骤</h2>
+      <ul class="platform-list">
+        <li class="platform-item">
+          <p class="platform-title">iOS Safari（推荐用户脚本版）</p>
+          <p class="platform-desc">先在 App Store 安装 <strong>Userscripts</strong>、<strong>Stay</strong> 或 <strong>Tampermonkey</strong>，再点击上方“安装手机用户脚本 (.user.js)”或在脚本管理器里粘贴脚本直链导入，并在 Safari 扩展设置中开启网站访问权限。</p>
+        </li>
+        <li class="platform-item">
+          <p class="platform-title">Android 浏览器（脚本版 / 扩展版二选一）</p>
+          <p class="platform-desc">Via / XBrowser / Alook / Firefox + Tampermonkey 可直接导入 <code>.user.js</code>；Kiwi / 狐猴浏览器（Lemur）/ Edge Canary 可下载 <code>.zip</code> 后在扩展管理中开启开发者模式加载。</p>
+        </li>
+        <li class="platform-item">
+          <p class="platform-title">桌面端 Chrome / Edge</p>
+          <p class="platform-desc">下载并解压 <code>sheerid-link-finder-cn-v3.zip</code>，打开 <code>chrome://extensions/</code> 或 <code>edge://extensions/</code>，开启开发者模式后点击“加载已解压的扩展程序”，选择直接包含 <code>manifest.json</code> 的目录。</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="features-heading">
+      <h2 id="features-heading">v3.0.0 主要改进</h2>
+      <ul class="feature-list">
+        <li><strong>手机端底部抽屉</strong>：小屏或触屏设备自动切换 Bottom Sheet，含底部安全区留白、点击遮罩关闭及软键盘高度自适应。</li>
+        <li><strong>可拖拽悬浮球</strong>：手机浏览器检测到链接后右下角显示 <code>SheerID · N</code> 悬浮球，单指点击即开，长按可拖动位置（可在 <code>⚙</code> 中关闭）。</li>
+        <li><strong>触控与系统体验</strong>：大按钮触控区、<code>16px</code> 防 iOS 自动缩放输入框、自动跟随深色模式、支持调用系统原生分享菜单。</li>
+        <li><strong>复制与解析增强</strong>：增加 <code>execCommand("copy")</code> 与自动选中降级；新增 <code>详情▾</code> 展开完整 ID 与回调域名；支持前缀筛选、SPA 动态监听及 <code>data-*</code> 属性与双重转义解析。</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="checksum-heading">
+      <h2 id="checksum-heading">文件校验（SHA-256）</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>文件</th>
+            <th>大小</th>
+            <th>SHA-256</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>sheerid-link-finder-cn.user.js</code></td>
+            <td>57,950 B</td>
+            <td class="hash">c4038c531b6f64a69f58272b330ed071e8026d2da24b5c2f4caa2759a945a338</td>
+          </tr>
+          <tr>
+            <td><code>sheerid-link-finder-cn-v3.zip</code></td>
+            <td>26,488 B</td>
+            <td class="hash">7e22c7fe35753975ace97efe74523d464c163797f5d718951ddad49ce868b457</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">隐私与安全提示</h2>
+      <div class="notice">
+        扩展与脚本<strong>完全在浏览器本地运行，不发送任何网络请求</strong>，不读取 Cookie，也不上传页面数据。提取到的 <code>verificationId</code> 属于单次核验会话凭证，请勿公开分享或转发给不可信的第三方。
+      </div>
+    </section>
+
+    <footer>
+      <span>仅本地解析 · Manifest V3 / UserScript</span>
+      <span>
+        <a href="./README.md">README</a>
+        ·
+        <a href="https://github.com/wzs39/sheerid-link-finder-cn" target="_blank" rel="noopener noreferrer">查看源码仓库</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      const input = document.getElementById("script-url-input");
+      const copyBtn = document.getElementById("copy-script-url");
+      const statusEl = document.getElementById("copy-status");
+      const absScriptUrl = new URL("./sheerid-link-finder-cn.user.js", window.location.href).href;
+      input.value = absScriptUrl;
+      input.addEventListener("click", function () {
+        input.select();
+      });
+
+      function setStatus(msg) {
+        statusEl.textContent = msg;
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;opacity:0;";
+        document.body.appendChild(ta);
+        let ok = false;
+        try {
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        } finally {
+          ta.remove();
+        }
+        return ok;
+      }
+
+      copyBtn.addEventListener("click", async function () {
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(absScriptUrl);
+            copied = true;
+          } catch (err) {
+            copied = false;
+          }
+        }
+        if (!copied) copied = fallbackCopy(absScriptUrl);
+        if (copied) {
+          copyBtn.textContent = "✓ 已复制脚本直链";
+          copyBtn.classList.add("is-copied");
+          setStatus("已复制完整直链，可直接粘贴到手机脚本管理器导入。");
+          setTimeout(function () {
+            copyBtn.textContent = "复制脚本直链";
+            copyBtn.classList.remove("is-copied");
+          }, 1800);
+        } else {
+          input.focus();
+          input.select();
+          setStatus("剪贴板受限，已选中直链，请长按复制或按 Ctrl+C。");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

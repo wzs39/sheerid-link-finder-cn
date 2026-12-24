@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "SheerID 链接助手",
+  "version": "3.0.0",
+  "description": "在本地扫描并提取当前网页中的 SheerID 验证链接与 verificationId，支持深色模式、详情展开、悬浮球与手机端底部抽屉布局。",
+  "permissions": ["activeTab", "scripting", "clipboardWrite", "storage"],
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "action": {
+    "default_title": "打开或隐藏 SheerID 链接助手",
+    "default_icon": {
+      "16": "icon-16.png",
+      "32": "icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["core.js", "panel.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
